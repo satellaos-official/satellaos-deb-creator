@@ -4,7 +4,7 @@ name=deb-creator
 tool_url=https://raw.githubusercontent.com/satellaos-official/satellaos-deb-creator/refs/heads/main/core/deb-creator.py
 dark_mode_url=https://raw.githubusercontent.com/satellaos-official/satellaos-deb-creator/refs/heads/main/icons/theme/darkmode.png
 light_mode_url=https://raw.githubusercontent.com/satellaos-official/satellaos-deb-creator/refs/heads/main/icons/theme/lightmode.png
-location=$HOME/.local/share
+location=/tmp
 
 if ping -c 1 -W 3 8.8.8.8 &>/dev/null; then
     :
