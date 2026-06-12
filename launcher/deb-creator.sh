@@ -7,7 +7,7 @@ light_mode_url=https://raw.githubusercontent.com/satellaos-official/satellaos-de
 location=$HOME/.local/share
 
 if ping -c 1 -W 3 8.8.8.8 &>/dev/null; then
-    : # Connection OK, continue
+    :
 elif command -v network-warning &>/dev/null; then
     network-warning
     exit 0
