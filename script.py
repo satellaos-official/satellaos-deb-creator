@@ -328,7 +328,7 @@ class DebCreator(QWidget):
             btn.setFixedSize(32, 32)
             btn.setToolTip(tip)
             btn.setFlat(True)
-            icon_path = SCRIPT_DIR / filename
+            icon_path = SCRIPT_DIR / "icons" / "mode" / filename
             if icon_path.exists():
                 btn.setIcon(QIcon(str(icon_path)))
             else:
