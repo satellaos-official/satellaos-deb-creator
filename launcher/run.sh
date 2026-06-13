@@ -1,10 +1,13 @@
-#!/bin/bash
+#!/bin/bash 
+
+# - Variables - 
 
 name=deb-creator
-tool_url=https://raw.githubusercontent.com/satellaos-official/satellaos-deb-creator/refs/heads/main/core/deb-creator.py
-dark_mode_url=https://raw.githubusercontent.com/satellaos-official/satellaos-deb-creator/refs/heads/main/icons/theme/darkmode.png
-light_mode_url=https://raw.githubusercontent.com/satellaos-official/satellaos-deb-creator/refs/heads/main/icons/theme/lightmode.png
 location=/tmp
+script_url=https://raw.githubusercontent.com/satellaos-official/satellaos-deb-creator/main/core/script.py
+archive_url=https://raw.githubusercontent.com/satellaos-official/satellaos-deb-creator/main/archive/icons.tar.gz
+
+# - Checking The Internet Connection -
 
 if ping -c 1 -W 3 8.8.8.8 &>/dev/null; then
     :
@@ -17,12 +20,23 @@ else
 fi
 
 # - Creating The File Location -
+
 mkdir -p "$location/$name"
 
-# - Downloading The Tool -
-wget -O "$location/$name/run.py" "$tool_url"
-wget -O "$location/$name/darkmode.png" "$dark_mode_url"
-wget -O "$location/$name/lightmode.png" "$light_mode_url"
+# - Downloading The Files -
 
-# - Opening The Tool -
-python3 "$location/$name/run.py" "$@"
+wget -O "$location/$name/script.py" "$script_url"
+wget -O "$location/archive.tar.gz" "$archive_url"
+
+# - Extracting The Archive -
+
+tar -xf "$location/archive.tar.gz" -C "$location/$name"
+
+# - Running The Script -
+
+python3 "$location/$name/script.py"
+
+# - Cleaning The Temporary Files -
+
+rm -rf "$location/archive.tar.gz" 
+rm -rf "$location/$name"
